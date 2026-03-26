@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Cómo estamos?</title>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: radial-gradient(circle at top, #1a0033, #090014, #000000);
+      color: #ffffff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header{
+      background: linear-gradient(90deg, #00f7ff, #ff00c8, #00f7ff);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      box-shadow: 0 0 20px #00f7ff, 0 0 40px #ff00c8;
+      border-bottom: 3px solid #00f7ff;
+    }
+
+    header h1{
+      font-size: 2.8em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #fff, 0 0 20px #00f7ff, 0 0 30px #ff00c8;
+    }
+
+    header p{
+      font-size: 1.1em;
+      text-shadow: 0 0 8px #00f7ff;
+    }
+
+    nav{
+      background: rgba(20, 0, 40, 0.9);
+      padding: 20px;
+      text-align: center;
+      box-shadow: inset 0 0 20px #ff00c8, 0 0 20px #00f7ff;
+    }
+
+    nav button{
+      display: block;
+      width: 240px;
+      margin: 14px auto;
+      padding: 14px;
+      background: linear-gradient(145deg, #ff00c8, #6a00ff);
+      color: #00fff7;
+      border: 2px solid #00fff7;
+      border-radius: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      box-shadow: 0 6px 0 #3a0066, 0 0 15px #ff00c8, 0 0 25px #00fff7;
+      text-shadow: 0 0 8px #00fff7;
+    }
+
+    nav button:hover{
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #3a0066, 0 0 20px #00fff7, 0 0 35px #ff00c8;
+      background: linear-gradient(145deg, #00fff7, #ff00c8);
+      color: #111;
+    }
+
+    .container{
+      width: 85%;
+      max-width: 1000px;
+      margin: 30px auto;
+    }
+
+    .blog-post{
+      display: none;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 25px;
+      padding: 25px;
+      border-radius: 18px;
+      border: 2px solid #00fff7;
+      box-shadow: 0 0 20px #00fff7, 0 0 35px rgba(255,0,200,0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transform: perspective(1000px) rotateX(2deg);
+    }
+
+    .blog-post.active{
+      display: block;
+      animation: aparecer 0.5s ease;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .blog-post h2{
+      color: #00fff7;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px #00fff7, 0 0 20px #ff00c8;
+    }
+
+    .blog-post p{
+      margin-bottom: 15px;
+      text-align: justify;
+      text-shadow: 0 0 6px rgba(255,255,255,0.3);
+    }
+
+    .blog-post ul{
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .blog-post li{
+      margin-bottom: 8px;
+      text-shadow: 0 0 6px rgba(0,255,247,0.5);
+    }
+
+    footer{
+      background: linear-gradient(90deg, #00f7ff, #6a00ff, #ff00c8);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 0 20px #00f7ff, 0 0 30px #ff00c8;
+      text-shadow: 0 0 8px #fff;
+    }
+
+    .btn{
+      display: inline-block;
+      background: linear-gradient(145deg, #00fff7, #ff00c8);
+      color: #111;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      border: 2px solid #fff;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 5px 0 #6a00ff, 0 0 15px #00fff7;
+    }
+
+    .btn:hover{
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #6a00ff, 0 0 20px #ff00c8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>¿Como estamos?</h1>
+    <p>Cecytem Ixtapaluca II</p>
+  </header>
+
+  <nav>
+    <button type="button" onclick="mostrarSeccion('inicio')">Inicio</button>
+    <button type="button" onclick="mostrarSeccion('importancia')">Importancia</button>
+    <button type="button" onclick="mostrarSeccion('problemas')">Problemas</button>
+    <button type="button" onclick="mostrarSeccion('soluciones')">Soluciones</button>
+    <button type="button" onclick="mostrarSeccion('conclusion')">Evidencia</button>
+  </nav>
+
+  <div class="container">
+
+    <section class="blog-post active" id="inicio">
+      <h2>Bienvenido al blog</h2>
+      <p>
+        <img src="welcome.jpg" alt="" width="950" height="300">
+      </p>
+      <p>
+        En este blog encontrarás información sobre el abastecimiento
+      </p>
+      <p>
+        Buenas tardes, somos del grupo 605 y hoy tenemos el gusto de presentar nuestro libro titulado "transmison de patogenos por medio de la red hidrica en los seres Humanos"
+        este trabajo forma parte dl proyecto educativo COMUNO-RESCATE. El objetivo de este proyecto es relacionar el aprendizaje com problematicas reales 
+        de nuestra comunidad, especialmente el abastecimiento del agua y su impacto en la salud.
+        <br>
+        A Contiuacion, se presentaran algunos temas: El equipo de Manuel con los tipos de abastecimiento del agua, el equipo de kevin con los tipos de agua en cuatro vientos
+        Continuando con la presentacion del equipo de Sarai explicara la afectacion en la celula de la piel, el equipo de Juan Manuel hablara sobre la carencia del agua en el aseo del foliculo piloso, el equipo de Keny sobre el agua contaminada
+        en el foliculo piloso, el equipo de karla sobre el abastecimiento del agua a nivel renal en celulas acuaporinas, y finalmente el equipo de Ines dara los agradecimientos correspondientes.
+
+        <br>
+        <br> 
+
+Por aquello de septiembre y octubre de 2025, aproximadamente 6 meses, el abastecimiento de agua en Cuatro Vientos, Ixtapaluca, atravesaba una etapa crítica de transición debido a obras de infraestructura masivas y problemas de mantenimiento mayor en la red local.
+A continuación se expone el desarrollo de la investigación que realizamos el grupo 605, turno vespertino, bajo la dirección de la Dra. Jaqueline Ramírez Castillo,  docente de CECYTEM, Ixtapaluca II,  en  la asignatura Seres Humanos Estructuras y Procesos, sobre cómo estaba el abastecimiento del agua de manera cronológica:
+Para septiembre de 2025, se gesta el Plan Maestro, donde intervinieron en dualidad el gobierno municipal y OPDAPAS Ixtapaluca,  con fines de iniciar la perforación de dos nuevos pozos profundos, uno de los cuales estaba destinado específicamente a beneficiar a la unidad habitacional Cuatro Vientos.
+ Después de ello, para octubre de 2025, se realizó la interconexión del Pozo 50, como nuevo pozo que garantice un servicio más constante tras años de rezago. También en este mes se generó un mantenimiento preventivo, para lo cual se invirtió en los pozos existentes del municipio para asegurar su funcionamiento operativo antes del cierre del año. 
+ 
+ 
+ Nota. En estas imágenes  se muestran el avance del nuevo pozo de agua en la U.H. Cuatro Vientos, parte del Plan Maestro en materia de agua potable y drenaje, para la mejora del abasto del vital líquido para las familias que ahí viven. [Imagen-Facebook] 24 de octubre de 2025. 
+Pero…. a pesar de estas acciones remediales ante el abastecimiento del agua, aún existieron desafíos que la realidad hizo visibles, como lo es la falta de suministro constante, pues aumentó el reporte vecinal de un abastecimiento por unas cuantas horas a la semana, con cortes de hasta 15 días.
+   También la población  de Cuatro Vientos tuvo que pagar pipas particulares para cubrir sus necesidades básicas, aun cuando estaban al corriente con sus pagos bimestrales al organismo de 
+      </p>agua. Para lo cual impactó negativamente en la economía familiar, pues aumentaron las tarifas del servicio, el cual muchos consideraban desproporcionado frente a la calidad intermitente del suministro. 
+En la actualidad, el abastecimiento de agua en la unidad habitacional Cuatro Vientos, Ixtapaluca, se en un proceso de estabilización tras recientes trabajos de mantenimiento crítico. A partir del 18 de marzo de 2026, el organismo municipal OPDAPAS Ixtapaluca reportó que el Pozo No. 50 Cuatro Vientos ya está en operación normal, pues tras la sustitución del equipo de bombeo, el pozo registra un caudal de más de 38 litros por segundo, lo que debería mejorar la presión en la red de la unidad habitacional.
+    También se realizó el mantenimiento en Pozo CAEM, por la Comisión del Agua del Estado de México (CAEM) dentro de la misma zona para fortalecer el servicio.
+    Por otro lado, el gobierno municipal mantiene en marcha la perforación de nuevos pozos y la renovación de líneas de conducción  estipulados en el Plan Maestro de Agua Potable,  como parte de un plan integral para resolver el desabasto.
+Pero aún persiste la irregularidad en el servicio o baja presión en las calles específicas como Cielo y Brisna, con el robo de cableado en pozos. 
+También persiste el desabasto en colonias altas de Ixtapaluca a finales de febrero de 2026, lo que ha generado protestas sociales.
+    Con respecto a los costos de las pipas, dentro de la indagación con la técnica foto-voz, por parte del grupo 608 turno vespertino, con la asignatura Interacciones Humanas con la Naturaleza,  se halló que algunos vecinos señalan que, a pesar de estar al corriente con sus pagos, han tenido que recurrir a la compra de pipas particulares debido a las interrupciones por obras o fallas técnicas, entre otras acciones halladas. 
+    </section>
+
+    <section class="blog-post" id="importancia">
+      <h2>¿Qué es el abastecimiento del agua?</h2>
+      <p>
+        El abastecimiento del agua es el proceso mediante el cual se obtiene, trata y distribuye el agua
+        para el consumo humano, agrícola, industrial y doméstico. Este recurso es indispensable para la vida,
+        ya que permite cubrir necesidades básicas como beber, cocinar, lavar y mantener la higiene.
+      </p>
+      <p> <center><img src="images (1).jpeg" alt="" width="300" height="300"> </center></p>
+      <p>
+        Un buen sistema de abastecimiento garantiza que el agua llegue en cantidad suficiente y con calidad
+        adecuada a la población. Sin embargo, en muchas regiones este servicio enfrenta grandes retos debido
+        al crecimiento poblacional, la contaminación y el cambio climático.
+      </p>
+      <p>
+   <h2>como afecta la carencia y agua sucia en el folículo piloso?</h2>
+    La carencia de agua limpia y el uso de agua contaminada no solo afectan la higiene del cuero cabelludo, sino también el funcionamiento interno del folículo piloso. Este necesita un ambiente limpio y equilibrado para poder producir cabello sano. Cuando hay falta de agua, disminuye la frecuencia del lavado, lo que provoca acumulación de sebo (grasa natural), células muertas y polvo. Esto tapa los poros de la piel y dificulta la oxigenación del folículo, debilitando la raíz del cabello.
+
+Además, la deshidratación del cuero cabelludo hace que la piel pierda elasticidad y protección natural, volviéndose más sensible a irritaciones. Esto puede generar comezón constante, inflamación y descamación, lo que afecta el crecimiento normal del cabello y puede provocar su caída prematura.
+
+Por otro lado, el uso de agua sucia o contaminada representa un riesgo mayor, ya que puede contener microorganismos como bacterias, virus y hongos, así como metales pesados o sustancias químicas. Estos agentes pueden penetrar en la piel y causar infecciones en el folículo piloso, como la foliculitis, que inflama y daña la estructura donde nace el cabello.
+
+También pueden presentarse enfermedades como dermatitis o infecciones por hongos, que alteran el equilibrio del cuero cabelludo. Estas condiciones debilitan el folículo, provocan dolor, enrojecimiento y, en casos más graves, pérdida de cabello en ciertas zonas.
+
+A largo plazo, la exposición constante a agua contaminada puede deteriorar la salud del cuero cabelludo de forma crónica, afectando el ciclo de crecimiento del cabello (fase de crecimiento, reposo y caída). Esto puede resultar en cabello más delgado, frágil y con menor capacidad de regeneración.
+
+En conclusión, tanto la falta de agua limpia como el uso de agua contaminada afectan gravemente al folículo piloso, alterando su función, debilitando el cabello y favoreciendo la aparición de enfermedades en el cuero cabelludo. Mantener una buena higiene con agua segura es esencial para preservar la salud capilar.
+  <p>
+    <img src="images (5).jpeg" alt=""   >
+ </p>
+ <h2>como afecta el agua contaminada en el pelo cabelludo? </h2>
+ El agua contaminada afecta negativamente el cuero cabelludo porque contiene bacterias, hongos, parásitos y sustancias químicas que dañan la piel. Cuando se utiliza este tipo de agua para lavarse el cabello, estos microorganismos pueden entrar en contacto con el cuero cabelludo y provocar infecciones, irritación y enfermedades.
+
+Uno de los principales problemas que causa es la foliculitis, que es la inflamación del folículo piloso. Esta se presenta con enrojecimiento, comezón, dolor y, en algunos casos, la aparición de granos con pus. Además, el agua sucia puede alterar el equilibrio natural del cuero cabelludo, favoreciendo la aparición de caspa, resequedad o exceso de grasa.
+
+También puede provocar infecciones por hongos, lo que genera descamación, picazón intensa y debilitamiento del cabello. Las sustancias químicas presentes en el agua contaminada, como metales pesados o residuos tóxicos, pueden dañar la estructura del cabello, haciéndolo más frágil, opaco y propenso a romperse.
+
+A largo plazo, el uso constante de agua contaminada puede debilitar el folículo piloso, afectar el crecimiento del cabello y provocar su caída. Por ello, es muy importante utilizar agua limpia para mantener la salud del cuero cabelludo y evitar problemas dermatológicos.
+<p>
+</p>
+<button type="button" class="btn" onclick="mostrarSeccion('inicio')">Volver al inicio</button>
+    </section>
+
+    <section class="blog-post" id="problemas">
+      <h2>Principales problemas del abastecimiento del agua</h2>
+      <p>
+        Actualmente existen diversos factores que dificultan el acceso al agua potable en muchas comunidades.
+        Entre los más importantes se encuentran:
+      </p>
+      <ul>
+        <li>Contaminación de ríos, lagos y mantos acuíferos.</li>
+        <li>Sobreexplotación de fuentes naturales de agua.</li>
+        <li>Falta de infraestructura hidráulica.</li>
+        <li>Desigualdad en la distribución del recurso.</li>
+        <li>Sequías provocadas por el cambio climático.</li>
+      </ul>
+      <p>
+        Estos problemas afectan la salud, la economía y la calidad de vida de millones de personas,
+        especialmente en zonas rurales y urbanas con servicios deficientes.
+      </p>
+      <p><img src="images.jpeg" alt="" width="300" height="300"></p>
+      <p>
+        <h2>¿Como afecta el inadecuado abastecimiento del agua a nivel renal en celulas acuaporias</h2>
+      </p>
+      <p>
+        El inadecuado abastecimiento de agua afecta directamente el funcionamiento de los riñones, especialmente a nivel celular en las acuaporinas, que son proteínas encargadas de transportar agua a través de las membranas de las células renales. Estas proteínas se encuentran principalmente en los túbulos renales y permiten regular la cantidad de agua que se reabsorbe o se elimina en la orina.
+Cuando hay falta de agua en el organismo (deshidratación), el cuerpo activa mecanismos para conservarla. En este proceso, aumenta la liberación de la hormona antidiurética (ADH), la cual estimula la inserción de más acuaporinas en las células de los túbulos renales. Esto provoca que se reabsorba más agua hacia la sangre y se produzca una orina más concentrada.
+Sin embargo, si el abastecimiento de agua es inadecuado de forma prolongada, este esfuerzo constante puede generar estrés en las células renales. Las acuaporinas trabajan de manera más intensa, lo que puede alterar el equilibrio de líquidos y electrolitos en el organismo. Además, la baja disponibilidad de agua puede reducir la capacidad de los riñones para eliminar toxinas, favoreciendo la acumulación de sustancias de desecho.
+Por otro lado, si el agua disponible está contaminada, las sustancias tóxicas pueden dañar directamente las células renales y afectar el funcionamiento de las acuaporinas. Esto puede alterar el transporte de agua, provocar inflamación y contribuir al desarrollo de enfermedades renales.
+En conclusión, el inadecuado abastecimiento de agua, ya sea por escasez o contaminación, afecta el funcionamiento de las acuaporinas en los riñones, alterando la regulación del agua en el cuerpo, forzando a las células renales y aumentando el riesgo de problemas en el sistema renal.
+
+      </p>
+      <p> <center>
+        <img src="agua_16.jpg" alt="" width="300" height="300">
+      </center></p>
+      <button type="button" class="btn" onclick="mostrarSeccion('inicio')">Volver al inicio</button>
+    </section>
+
+    <section class="blog-post" id="soluciones">
+      <h2>Soluciones para mejorar el abastecimiento</h2>
+      <p>
+        Para asegurar el abastecimiento del agua es necesario aplicar estrategias sostenibles y responsables.
+        Algunas soluciones son:
+      </p>
+      <ul>
+        <li>Promover el ahorro y uso responsable del agua.</li>
+        <li>Reparar fugas en tuberías y sistemas de distribución.</li>
+        <li>Proteger ríos, lagos y acuíferos de la contaminación.</li>
+        <li>Implementar sistemas de captación de agua de lluvia.</li>
+        <li>Invertir en plantas de tratamiento y purificación.</li>
+      </ul>
+      <p>
+        La participación de la población, el gobierno y las instituciones es fundamental para conservar este
+        recurso y garantizarlo para las generaciones futuras.
+      </p>
+      <p>
+        <center>
+        <img src="images (3).jpeg" alt=""width="300" height="300" > </center>
+      </p>
+      <button type="button" class="btn" onclick="mostrarSeccion('inicio')">Volver al inicio</button>
+    </section>
+
+    <section class="blog-post" id="conclusion">
+      <h2>Evidencias fotograficas</h2>
+      <p>
+        <img src="foto1.jpg" alt="" width="300" height="300">
+        <img src="foto2.jpg" alt="" width="300" height="300">
+        <img src="foto3.jpg" alt="" width="300" height="300">
+      </p>
+      <button type="button" class="btn" onclick="mostrarSeccion('inicio')">Volver al inicio</button>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Blog educativo del grupo "606" sobre el abastecimiento del agua  | 2026</p>
+  </footer>
+
+  <script>
+    function mostrarSeccion(id) {
+      const secciones = document.querySelectorAll('.blog-post');
+
+      secciones.forEach(function(seccion) {
+        seccion.classList.remove('active');
+      });
+
+      const seccionActiva = document.getElementById(id);
+      if (seccionActiva) {
+        seccionActiva.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
